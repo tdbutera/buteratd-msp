@@ -4,9 +4,23 @@
 <meta charset="utf-8">
 <title>Page not found | ButeraNet Solutions</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#001B31">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/bn.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label="ButeraNet Solutions, home"><img src="/assets/brand/bns-logo-primary.svg" alt="ButeraNet Solutions" width="156" height="80"></a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="main" id="nav"><a href="/services/">Services</a><a href="/industries/">Industries</a><a href="/work/">Work</a><a href="/field-notes/">Field Notes</a><a href="/about/">About</a><a class="btn" href="/contact/">Request an assessment</a></nav>
+  </div>
+</header>
+<main id="main">
 <section><div class="wrap narrow">
 <p class="kicker">404</p>
 <h1>That page is not here.</h1>
@@ -19,5 +33,17 @@ cover everything on it.</p>
 <li><a href="/contact/">Contact</a></li></ul>
 <p style="margin-top:24px"><a class="btn" href="/contact/">Request an assessment</a></p>
 </div></section>
+</main>
+<script>
+(function(){
+  var b=document.querySelector('.menu-btn'), n=document.getElementById('nav');
+  if(!b||!n) return;
+  b.addEventListener('click',function(){
+    var open=n.classList.toggle('open');
+    b.setAttribute('aria-expanded', open?'true':'false');
+    b.textContent = open?'Close':'Menu';
+  });
+})();
+</script>
 </body>
 </html>

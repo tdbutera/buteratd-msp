@@ -1,6 +1,6 @@
 /* ButeraNet Solutions, site stylesheet. BNS theme, 2026-09-26.
    Palette authority: C:\ButeraNet\CLAUDE.md clause A1 (amended 2026-09-25).
-   Deep Navy #001B31, Gold Accent #AE8140, Light Gray #C9C8C8, Muted #5E6672, Panel #F4F4F2, Rule #D8D7D4.
+   Deep Navy #001B31, Gold Accent #AE8140, Dark Gold #8A6630 (text on light, 2026-12-14: was #8E6A33, 4.48:1 on the panel tint), Light Gray #C9C8C8, Muted #5E6672, Panel #F4F4F2, Rule #D8D7D4.
    Montserrat 300 / 400 / 600, self-hosted, SIL Open Font License (assets/fonts/OFL_LICENSE.txt). */
 @font-face{font-family:"Montserrat";font-style:normal;font-weight:300;font-display:swap;
   src:url(/assets/fonts/montserrat-latin-300-normal.woff2) format("woff2")}
@@ -9,7 +9,7 @@
 @font-face{font-family:"Montserrat";font-style:normal;font-weight:600;font-display:swap;
   src:url(/assets/fonts/montserrat-latin-600-normal.woff2) format("woff2")}
 :root{
-  --navy:#001B31; --navy-d:#00142A; --gold:#AE8140; --gold-l:#C9A25C; --gold-d:#8E6A33;
+  --navy:#001B31; --navy-d:#00142A; --gold:#AE8140; --gold-l:#C9A25C; --gold-d:#8A6630;
   --blue:var(--gold); --blue-l:var(--gold-l); /* names kept from v2.0; the accent is now gold */
   --slate:#5E6672; --lslate:#F4F4F2; --line:#D8D7D4; --gray:#C9C8C8;
   --ink:#0B1622; --ink-2:#3A4450; --paper:#FFFFFF;
@@ -26,6 +26,8 @@ body{margin:0;font-family:var(--sans);font-size:16.5px;line-height:1.66;font-wei
 img,svg{max-width:100%;height:auto;display:block}
 a{color:var(--gold-d);text-decoration:none}
 a:hover{text-decoration:underline}
+main p a:not(.btn),main li a:not(.btn),main figcaption a,main td a{text-decoration:underline;
+  text-decoration-thickness:1px;text-underline-offset:.18em}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 b,strong{font-weight:600}
 
@@ -44,6 +46,8 @@ h2{font-size:clamp(1.55rem,3.4vw,2.35rem)}
 h3{font-size:clamp(1.08rem,1.8vw,1.32rem);letter-spacing:-.01em}
 h4{font-size:.95rem;letter-spacing:.02em}
 p{margin:0 0 1.05em}
+h1+p{margin-top:18px}
+h2+p{margin-top:12px}
 .lede{font-size:clamp(1.06rem,1.8vw,1.28rem);line-height:1.52;color:var(--ink-2);
   max-width:60ch;font-weight:300}
 .kicker{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-d);
@@ -112,7 +116,7 @@ section.tight{padding:clamp(40px,5vw,64px) 0}
 .split.flip{grid-template-columns:minmax(0,1.32fr) minmax(0,1fr)}
 .split.even{grid-template-columns:repeat(2,minmax(0,1fr))}
 .split.hero{grid-template-columns:minmax(0,1.14fr) minmax(0,1fr)}
-@media(max-width:860px){.split,.split.flip,.split.even,.split.hero{grid-template-columns:1fr}}
+@media(max-width:860px){.split,.split.flip,.split.even,.split.hero{grid-template-columns:minmax(0,1fr)}}
 .cards{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(236px,1fr))}
 @media(min-width:900px){.cards.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .card{border:1px solid var(--line);border-radius:11px;padding:24px 22px;
@@ -178,8 +182,9 @@ figure.diagram.on-dark figcaption{background:rgba(255,255,255,.06);
   text-transform:uppercase;font-weight:600}
 .ba .row>div{padding:11px 14px}
 .ba .row>div:first-child{border-right:1px solid var(--line);color:var(--ink-2)}
-.ba .row:first-child>div:first-child{border-right-color:rgba(255,255,255,.2)}
+.ba .row:first-child>div:first-child{border-right-color:rgba(255,255,255,.2);color:#fff}
 .ba .row>div:last-child{color:var(--navy);font-weight:600}
+.ba .row:first-child>div:last-child{color:#fff} /* header cell sat navy on navy */
 .ba .row>div b{display:block;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-d);
   font-weight:600;margin-bottom:3px}
 
