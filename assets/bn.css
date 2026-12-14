@@ -119,6 +119,9 @@ section.tight{padding:clamp(40px,5vw,64px) 0}
 @media(max-width:860px){.split,.split.flip,.split.even,.split.hero{grid-template-columns:minmax(0,1fr)}}
 .cards{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(236px,1fr))}
 @media(min-width:900px){.cards.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:760px){.cards.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pillar-tags{font-size:.84rem;color:var(--slate);margin:6px 0 14px}
+[id]{scroll-margin-top:104px}
 .card{border:1px solid var(--line);border-radius:11px;padding:24px 22px;
   background:#fff;border-top:3px solid var(--navy)}
 .card.on-dark{background:rgba(255,255,255,.055);border-color:rgba(255,255,255,.17);
@@ -237,5 +240,14 @@ footer.site a{color:var(--on-dark);display:block;padding:4px 0}
 @media(max-width:860px){.feature{grid-template-columns:1fr}}
 .feature figure.diagram{border:1px solid var(--line)}
 @media(max-width:640px){figure.chart{overflow-x:auto;-webkit-overflow-scrolling:touch}
-  figure.chart svg{min-width:640px}figure.chart figcaption{position:sticky;left:0}}
+  figure.chart svg{min-width:640px}figure.chart figcaption{position:sticky;left:0}
+  /* every diagram, not only charts: labels were 5 to 6px at 390px wide (2026-12-14) */
+  figure.diagram{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  figure.diagram svg{min-width:660px}figure.diagram figcaption{position:sticky;left:0;max-width:calc(100vw - 2*var(--gut))}
+  figure.diagram::before{content:"Swipe to see the full diagram";display:block;font-size:.72rem;letter-spacing:.08em;
+    text-transform:uppercase;color:var(--slate);padding:8px 14px 0;position:sticky;left:0}
+  figure.diagram.on-dark::before{color:var(--on-dark-3)}}
 @media print{header.site,nav.main,.menu-btn{display:none}}
+
+/* ---------- pre-merge placeholder: must be gone before deploy (grep "\[CONFIRM") ---------- */
+.confirm{background:#FFF3C4;outline:2px dashed #B45309;padding:0 4px;color:#7A2E00;font-weight:600}

@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Field Notes | ButeraNet</title>
-<meta name="description" content="Technical write-ups from real Hawaii network engagements, starting with a measured Sunday upload curve on one Oahu campus.">
+<meta name="description" content="Technical write-ups from real Hawaii engagements: a Sunday upload curve, an access point dead for eleven days, CMMC 2.0 for small contractors, and air-gapped AI.">
 <link rel="canonical" href="https://net.buteranet.com/field-notes/">
 <meta property="og:title" content="Field Notes | ButeraNet">
-<meta property="og:description" content="Technical write-ups from real Hawaii network engagements, starting with a measured Sunday upload curve on one Oahu campus.">
+<meta property="og:description" content="Technical write-ups from real Hawaii engagements: a Sunday upload curve, an access point dead for eleven days, CMMC 2.0 for small contractors, and air-gapped AI.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://net.buteranet.com/field-notes/">
 <meta property="og:image" content="https://net.buteranet.com/og-image.png">
@@ -40,12 +40,28 @@
 </section>
 
 <section class="tight">
-  <div class="wrap narrow cards">
+  <div class="wrap cards">
     <div class="card" style="border-top-color:var(--gold)"><span class="num">MEASURED</span>
       <h2 class="h3"><a href="/field-notes/sunday-at-78-percent/">Sunday at 78 percent &rarr;</a></h2>
       <p>Nine timed reads of one campus's upload line across two services. The peak came
       at the service close, not at peak attendance, and it left 9.7 Mbps of headroom on a
       45 Mbps circuit.</p></div>
+    <div class="card"><span class="num">FIELD</span>
+      <h2 class="h3"><a href="/field-notes/ap-dead-11-days/">The access point that was dead
+        for eleven days &rarr;</a></h2>
+      <p>The hardware was fine and the cable was fine. What failed was the record of
+      which port it was on, and the fix took ninety seconds once that was
+      reconstructed.</p></div>
+    <div class="card"><span class="num">COMPLY</span>
+      <h2 class="h3"><a href="/field-notes/cmmc-2-small-contractors/">CMMC 2.0 from the
+        field &rarr;</a></h2>
+      <p>What a small defense contractor, or a firm supplying one, has to do in practice.
+      The burden is documentation and evidence far more than new technology.</p></div>
+    <div class="card"><span class="num">BUILD</span>
+      <h2 class="h3"><a href="/field-notes/air-gapped-ai/">Air-gapped AI, and who actually
+        needs it &rarr;</a></h2>
+      <p>Who benefits from running models on hardware they control, who does not, and
+      the tradeoffs in both directions.</p></div>
   </div>
 </section>
 
@@ -55,8 +71,8 @@
     <div class="fgrid">
       <div>
         <div class="brand"><img src="/assets/brand/bns-logo-reversed.svg" alt="ButeraNet Solutions" width="196" height="101" loading="lazy" decoding="async"></div>
-        <p style="margin:13px 0 0;max-width:34ch">UniFi network design and deployment for
-        Hawaii facilities that were never built as office buildings.</p>
+        <p style="margin:13px 0 0;max-width:34ch">Networks, servers, security and automation for Hawaii
+        facilities that were never built as office buildings.</p>
         <p class="mono" style="margin-top:15px;font-size:.84rem">Honolulu, Hawaii<br>
         <a href="tel:+18082131629">(808) 213-1629</a></p>
       </div>

@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CMMC 2.0 from the field | Field Notes | ButeraNet</title>
+<meta name="description" content="What CMMC 2.0 Level 2 asks of a small defense contractor in practice: the three documents that matter, a realistic first 90 days, and the myths that cost money.">
+<link rel="canonical" href="https://net.buteranet.com/field-notes/cmmc-2-small-contractors/">
+<meta property="og:title" content="CMMC 2.0 from the field: what small contractors actually need to do">
+<meta property="og:description" content="What CMMC 2.0 Level 2 asks of a small defense contractor in practice: the three documents that matter, a realistic first 90 days, and the myths that cost money.">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-05-24">
+<meta property="og:url" content="https://net.buteranet.com/field-notes/cmmc-2-small-contractors/">
+<meta property="og:image" content="https://net.buteranet.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://net.buteranet.com/og-image.png">
+<meta name="theme-color" content="#001B31">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/bn.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "CMMC 2.0 from the field: what small contractors actually need to do",
+  "description": "What CMMC 2.0 Level 2 asks of a small defense contractor in practice: the three documents that matter, a realistic first 90 days, and the myths that cost money.",
+  "datePublished": "2026-05-24",
+  "dateModified": "2026-12-14",
+  "mainEntityOfPage": "https://net.buteranet.com/field-notes/cmmc-2-small-contractors/",
+  "image": "https://net.buteranet.com/og-image.png",
+  "author": {
+    "@type": "Person",
+    "name": "Travis D. Butera",
+    "url": "https://net.buteranet.com/about/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "ButeraNet Solutions",
+    "url": "https://net.buteranet.com/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://net.buteranet.com/assets/brand/bns-logo-primary.svg"
+    }
+  }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label="ButeraNet Solutions, home"><img src="/assets/brand/bns-logo-primary.svg" alt="ButeraNet Solutions" width="156" height="80"></a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="main" id="nav"><a href="/services/">Services</a><a href="/industries/">Industries</a><a href="/work/">Work</a><a href="/field-notes/" aria-current="page">Field Notes</a><a href="/about/">About</a><a class="btn" href="/contact/">Request an assessment</a></nav>
+  </div>
+</header>
+<main id="main">
+
+<article>
+<section class="tight" style="padding-top:clamp(36px,5vw,64px)">
+  <div class="wrap post">
+    <p class="crumb"><a href="/field-notes/">Field notes</a> &rsaquo; Comply</p>
+    <p class="kicker">Field note</p>
+    <h1>CMMC 2.0 from the field</h1>
+    <p class="lede">What small contractors actually need to do. The burden is documentation and evidence far more than new technology.</p>
+    <p class="meta"><span>Travis D. Butera</span><span>2026-05-24</span><span>12 minute read</span></p>
+  </div>
+</section>
+
+<hr class="rule">
+
+<section class="tight">
+  <div class="wrap post-body" style="max-width:760px">
+    <p class="note">Written in May 2026 and ported here unchanged in substance. CMMC
+    requirements reach contractors through contract clauses on a phased schedule, so confirm
+    the level and assessment type your contract actually names before acting on any part of
+    this.</p>
+    <p>The Cybersecurity Maturity Model Certification (CMMC) 2.0 compliance industry has
+    created a market for fear. Small defense contractors are being sold six-figure
+    compliance engagements for requirements that, in many cases, a disciplined three-person
+    internal effort could address in 90 days. CMMC 2.0 is not simple. But its complexity is
+    consistently misrepresented in ways that benefit consultants more than contractors.</p>
+    <p>My perspective comes from years of implementing the framework CMMC 2.0 is built on:
+    the Risk Management Framework (RMF), NIST Special Publication 800-53, and NIST Special
+    Publication 800-171, across Department of Defense (DoD) submarine network environments.
+    I have run full Authority to Operate (ATO) lifecycles, served as an Information Systems
+    Security Manager (ISSM), and prepared organizations for cyber inspections that assess the
+    same control families CMMC 2.0 requires contractors to demonstrate.</p>
+    <p>This note covers what the three levels actually require, who falls under which level,
+    and what a realistic first 90 days looks like for a small contractor coming into
+    compliance for the first time.</p>
+
+    <h2>What the three levels actually mean</h2>
+    <p>The CMMC 2.0 framework has three levels. Most of the complexity in the compliance
+    conversation comes from treating all three as if they apply to everyone, which they do
+    not.</p>
+    <div class="tscroll">
+      <table class="spec">
+        <thead><tr><th>Level</th><th>Who it applies to</th><th>Controls required</th><th>Assessment type</th></tr></thead>
+        <tbody>
+          <tr><td>Level 1</td><td>Contractors handling Federal Contract Information (FCI) only</td><td>17 practices (FAR 52.204-21 basic safeguarding)</td><td>Annual self-assessment</td></tr>
+          <tr><td>Level 2</td><td>Contractors handling Controlled Unclassified Information (CUI)</td><td>110 practices aligned to NIST SP 800-171 Rev 2</td><td>Self-assessment (most) or C3PAO (critical programs)</td></tr>
+          <tr><td>Level 3</td><td>Contractors on highest-priority DoD programs</td><td>110+ practices (800-171 plus selected NIST SP 800-172 requirements)</td><td>Government-led assessment by DIBCAC</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>If you are a small defense contractor, a law firm handling government contracts, an
+    engineering firm with Defense Federal Acquisition Regulation Supplement (DFARS) clauses
+    in your contracts, or a technology company supporting a prime contractor, you almost
+    certainly fall under Level 2. You are probably not Level 3 unless your contracting
+    officer has specifically identified you as supporting a critical national security
+    program.</p>
+    <p>Level 2 is where most of the compliance industry operates and where most of the
+    fear-selling happens, so Level 2 is where this note focuses.</p>
+
+    <h2>What Level 2 is actually asking for</h2>
+    <p>CMMC Level 2 maps directly to NIST SP 800-171 Revision 2. That standard has 110
+    security requirements organized across 14 control families. If you have handled any
+    federal contractor work in the last decade, you have already been contractually required
+    to implement these controls under DFARS clause 252.204-7012. CMMC 2.0 Level 2 does not
+    add new technical requirements. It adds verified compliance.</p>
+    <p>The 14 families are Access Control, Awareness and Training, Audit and Accountability,
+    Configuration Management, Identification and Authentication, Incident Response,
+    Maintenance, Media Protection, Personnel Security, Physical Protection, Risk Assessment,
+    Security Assessment, System and Communications Protection, and System and Information
+    Integrity.</p>
+    <p>None of these families is novel. Every one appears in the RMF controls I have spent
+    years implementing. The difference for small contractors is not the content of the
+    requirements. It is the documentation and evidence burden that comes with demonstrating
+    compliance to an assessor.</p>
+    <p class="pull">The compliance gap most small contractors have is not a security gap. It
+    is a documentation gap.</p>
+    <p>The technical controls are often already partly in place. What is missing is the
+    System Security Plan (SSP), the evidence artifacts, and the Plan of Action and
+    Milestones (POA&amp;M) that show you know what you have and what you are working to
+    close.</p>
+
+    <h2>The three documents that actually matter</h2>
+    <p>Before you engage a Certified Third-Party Assessment Organization (C3PAO) or spend a
+    dollar on tooling, you need three documents. If you do not have them, nothing else
+    matters. If you do, you have already done most of the foundational work.</p>
+    <h3>1. The System Security Plan (SSP)</h3>
+    <p>The SSP is the organization's formal description of the information system, the
+    boundary around the CUI environment, and how each of the 110 NIST 800-171 requirements is
+    addressed. It is not a checklist. It is a narrative that tells an assessor what the
+    organization processes, how it protects it, and where the evidence is that the controls
+    are implemented and effective.</p>
+    <p>Most small contractors do not have one. That is the actual starting point of a CMMC
+    program. Everything else (tooling, assessments, staff training) fills in the evidence
+    the SSP describes.</p>
+    <h3>2. The Plan of Action and Milestones (POA&amp;M)</h3>
+    <p>No organization meets 110 of 110 controls on day one. The POA&amp;M formally
+    acknowledges which requirements are not yet met, the remediation plan, and the
+    completion timeline. In RMF practice a well-structured POA&amp;M is not a liability; it
+    is evidence of disciplined risk management. An assessor who sees a clean POA&amp;M with
+    specific timelines and owners trusts the program more than one that claims full
+    compliance with no documented gaps.</p>
+    <p>I have written and reviewed POA&amp;Ms for years. The most common failure is treating
+    them as a compliance artifact rather than a management tool. A POA&amp;M nobody owns,
+    with completion dates that have slipped two quarters in a row, is worse than none at
+    all. It tells an assessor the organization does not take its own commitments
+    seriously.</p>
+    <h3>3. The CUI inventory</h3>
+    <p>You cannot protect what you cannot identify. Before the SSP means anything, you need
+    to know exactly what CUI you receive, create, process, store and transmit, and where it
+    lives. That means every system, every endpoint, every cloud service and every third-party
+    tool that touches information covered by your contracts. The boundary you draw around
+    that inventory defines your assessment scope. A smaller, well-defended boundary is nearly
+    always better than a sprawling one that touches systems you cannot control.</p>
+
+    <h2>What your first 90 days should look like</h2>
+    <p>This is the sequence that makes sense for most small contractors approaching Level 2
+    for the first time. It assumes an existing IT environment and some DFARS obligations, but
+    no formal CMMC program.</p>
+    <h3>Days 1 to 30: understand your scope</h3>
+    <ul class="ticks">
+      <li>Identify every contract that contains DFARS clause 252.204-7012 or CUI handling requirements.</li>
+      <li>Inventory every system that touches, stores or transmits CUI.</li>
+      <li>Define your CUI boundary, document it in writing, and keep it as small as you can defend.</li>
+      <li>Assign an internal owner for the program. This person does not need to be a cybersecurity professional; they need to be organized and have the authority to act.</li>
+      <li>Download the NIST SP 800-171 Rev 2 assessment guide (a free, public document) and read the 110 requirements against your environment.</li>
+    </ul>
+    <h3>Days 31 to 60: build the foundation documents</h3>
+    <ul class="ticks">
+      <li>Draft your System Security Plan using the NIST SP 800-171A template (also free and public).</li>
+      <li>Score each of the 110 requirements: Implemented, Partially Implemented, Not Implemented, or Not Applicable.</li>
+      <li>Start the POA&amp;M for every requirement not marked Implemented, with owners and realistic dates.</li>
+      <li>Document the network diagram and data flow inside the CUI boundary.</li>
+      <li>Calculate your Supplier Performance Risk System (SPRS) score with the DoD scoring method and submit it. That is already required under DFARS 252.204-7019.</li>
+    </ul>
+    <h3>Days 61 to 90: close the high-priority gaps</h3>
+    <ul class="ticks">
+      <li>Require multifactor authentication for every privileged account and all remote access. This one control closes or supports more than a dozen 800-171 requirements.</li>
+      <li>Turn on audit logging if it is not already in place. You cannot demonstrate accountability without log data.</li>
+      <li>Review user access against least privilege: remove accounts that should not exist and document the ones that should.</li>
+      <li>Complete security awareness training for everyone with CUI access, and record completion.</li>
+      <li>Write an incident response plan. Even a two-page document that defines a reportable incident, who gets notified, and the 72-hour reporting timeline is a real control.</li>
+    </ul>
+    <p>At the end of 90 days you will not be fully compliant. But you will have a defensible
+    program: a scored SSP, a working POA&amp;M, and closed gaps on the highest-risk
+    requirements. That is the foundation an assessment can build on, and it shows your
+    government customers that you take the requirement seriously.</p>
+
+    <h2>Where the compliance industry gets it wrong</h2>
+    <p>The CMMC market has developed several persistent myths that cost small contractors
+    money without improving their security.</p>
+    <h3>Myth 1: you need a new SIEM right now</h3>
+    <p>A Security Information and Event Management (SIEM) platform is a powerful tool for
+    large organizations with dedicated security operations staff. For a 20-person defense
+    contractor, deploying a SIEM before the SSP or the CUI inventory exists is backwards. The
+    requirement is to keep audit logs and review them, not to own a six-figure platform no
+    one watches. Microsoft 365 native audit logging, properly configured and reviewed,
+    satisfies the audit requirement for most small organizations.</p>
+    <h3>Myth 2: CMMC requires classified-level security</h3>
+    <p>CMMC Level 2 does not require air-gapped systems, classified processing or
+    government-furnished equipment. It requires protecting CUI, which is sensitive but not
+    classified. The controls map to ordinary commercial good practice: access control,
+    encryption in transit and at rest, patching, logging, and physical protection of
+    workstations. A well-managed Microsoft 365 Business Premium deployment addresses the
+    majority of Level 2 requirements in a small organization.</p>
+    <h3>Myth 3: third-party assessment is always required for Level 2</h3>
+    <p>The CMMC 2.0 rule allows many Level 2 contractors to self-assess rather than go
+    through a C3PAO. Third-party assessment at Level 2 applies to contracts the DoD
+    identifies as requiring it, and that requirement must appear in your solicitation or
+    contract. If your contract does not specify a C3PAO assessment, self-assessment with an
+    SPRS score submission is the baseline obligation.</p>
+    <p class="pull">The most expensive mistake I see is engaging a C3PAO before an SSP
+    exists. You pay for the assessment window, fail on missing documentation, and then pay
+    again. Build the SSP first.</p>
+
+    <h2>What authorization work adds to this conversation</h2>
+    <p>I am not a CMMC consultant. I have spent years implementing the frameworks CMMC is
+    built on, in operational environments where the stakes were higher than contractor
+    compliance. The difference between that work and what a small contractor needs is mostly
+    one of scale; the underlying discipline is identical.</p>
+    <p>I know what a well-written SSP looks like because I have written them for operational
+    systems that could not go down. I know what a credible POA&amp;M looks like because I
+    have defended them in front of Authorizing Officials who had the authority to revoke a
+    system's network access. I know what assessors look for because I have been the person
+    conducting the assessment.</p>
+    <p>That background shapes one piece of advice that applies beyond CMMC: keep the boundary
+    small. Processing CUI on-premises, on systems isolated from the public cloud, simplifies
+    your boundary, reduces your external attack surface, and removes the cloud configuration
+    requirements that are the most complex part of most small contractor SSPs. The fewer
+    places CUI can be, the shorter the SSP and the easier the assessment.</p>
+    <p>CMMC 2.0 is achievable for small contractors who approach it the way RMF is meant to
+    be run: document what you have, be honest about your gaps, close the highest-risk gaps
+    first, and keep the program alive rather than treating it as a one-time checkbox. The
+    framework does not require perfection. It requires discipline.</p>
+
+    <p class="note" style="margin-top:34px">If you are a small contractor working through CMMC preparation and want a straight answer on whether your approach makes sense, I am glad to look at it with you.</p>
+    <p style="margin-top:22px"><a class="btn" href="/contact/">Request an assessment</a></p>
+  </div>
+</section>
+</article>
+
+<section class="tintbg tight">
+  <div class="wrap">
+    <p class="kicker">Related</p>
+    <div class="cards three">
+      <div class="card"><span class="num">BUILD</span>
+        <h3><a href="/field-notes/air-gapped-ai/">Air-gapped AI, and who actually needs it &rarr;</a></h3>
+        <p>Running models on hardware you control: who benefits, who does not, and the tradeoffs.</p></div>
+      <div class="card"><span class="num">SECTOR</span>
+        <h3><a href="/industries/">Sectors &rarr;</a></h3>
+        <p>Churches, schools, nonprofits, public agencies and small firms that must show compliance evidence.</p></div>
+      <div class="card"><span class="num">ASSESS</span>
+        <h3><a href="/services/">What an assessment covers &rarr;</a></h3>
+        <p>Assess, Design, Deploy, Manage: what each phase includes and what it hands over.</p></div>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <div class="brand"><img src="/assets/brand/bns-logo-reversed.svg" alt="ButeraNet Solutions" width="196" height="101" loading="lazy" decoding="async"></div>
+        <p style="margin:13px 0 0;max-width:34ch">Networks, servers, security and automation for Hawaii
+        facilities that were never built as office buildings.</p>
+        <p class="mono" style="margin-top:15px;font-size:.84rem">Honolulu, Hawaii<br>
+        <a href="tel:+18082131629">(808) 213-1629</a></p>
+      </div>
+      <div><h3>Practice</h3>
+        <a href="/services/">Services</a><a href="/work/">Work</a>
+        <a href="/field-notes/">Field Notes</a></div>
+      <div><h3>Sectors</h3>
+        <a href="/industries/houses-of-worship/">Houses of worship</a>
+        <a href="/industries/">All sectors</a></div>
+      <div><h3>Company</h3>
+        <a href="/about/">About</a><a href="/contact/">Contact</a>
+        <a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div>
+    </div>
+    <div class="legal">
+      <p>ButeraNet Solutions LLC, Honolulu, Hawaii. Network design, configuration,
+      documentation and support. ButeraNet Solutions LLC is not a licensed Hawaii
+      contractor; physical cabling, conduit and mounting are performed by appropriately
+      licensed contractors engaged directly by the client.</p>
+      <p style="margin:0">Client names withheld pending written consent. Measurements
+      shown are from real engagements and are reported without identifying the site.</p>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){
+  var b=document.querySelector('.menu-btn'), n=document.getElementById('nav');
+  if(!b||!n) return;
+  b.addEventListener('click',function(){
+    var open=n.classList.toggle('open');
+    b.setAttribute('aria-expanded', open?'true':'false');
+    b.textContent = open?'Close':'Menu';
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The access point that was dead for eleven days | Field Notes | ButeraNet</title>
+<meta name="description" content="An access point at an Oahu campus was offline for eleven days. Nothing was broken. The fix took ninety seconds once the record of which port it was on was rebuilt.">
+<link rel="canonical" href="https://net.buteranet.com/field-notes/ap-dead-11-days/">
+<meta property="og:title" content="The access point that was dead for eleven days">
+<meta property="og:description" content="An access point at an Oahu campus was offline for eleven days. Nothing was broken. The fix took ninety seconds once the record of which port it was on was rebuilt.">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-08-09">
+<meta property="og:url" content="https://net.buteranet.com/field-notes/ap-dead-11-days/">
+<meta property="og:image" content="https://net.buteranet.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://net.buteranet.com/og-image.png">
+<meta name="theme-color" content="#001B31">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/bn.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "The access point that was dead for eleven days",
+  "description": "An access point at an Oahu campus was offline for eleven days. Nothing was broken. The fix took ninety seconds once the record of which port it was on was rebuilt.",
+  "datePublished": "2026-08-09",
+  "dateModified": "2026-12-14",
+  "mainEntityOfPage": "https://net.buteranet.com/field-notes/ap-dead-11-days/",
+  "image": "https://net.buteranet.com/og-image.png",
+  "author": {
+    "@type": "Person",
+    "name": "Travis D. Butera",
+    "url": "https://net.buteranet.com/about/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "ButeraNet Solutions",
+    "url": "https://net.buteranet.com/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://net.buteranet.com/assets/brand/bns-logo-primary.svg"
+    }
+  }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label="ButeraNet Solutions, home"><img src="/assets/brand/bns-logo-primary.svg" alt="ButeraNet Solutions" width="156" height="80"></a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="main" id="nav"><a href="/services/">Services</a><a href="/industries/">Industries</a><a href="/work/">Work</a><a href="/field-notes/" aria-current="page">Field Notes</a><a href="/about/">About</a><a class="btn" href="/contact/">Request an assessment</a></nav>
+  </div>
+</header>
+<main id="main">
+
+<article>
+<section class="tight" style="padding-top:clamp(36px,5vw,64px)">
+  <div class="wrap post">
+    <p class="crumb"><a href="/field-notes/">Field notes</a> &rsaquo; Field</p>
+    <p class="kicker">Field note</p>
+    <h1>The access point that was dead for eleven days</h1>
+    <p class="lede">Nothing was broken. The hardware was fine, the cable was fine, and the fix took ninety seconds once the record of which port it was on was rebuilt.</p>
+    <p class="meta"><span>Travis D. Butera</span><span>2026-08-09</span><span>7 minute read</span><span>Oahu campus, name withheld</span></p>
+  </div>
+</section>
+
+<hr class="rule">
+
+<section class="tight">
+  <div class="wrap post-body" style="max-width:760px">
+    <p>An access point at a client site dropped offline. Not flapping, not degraded. Gone.
+    It stayed gone for eleven days, through two work sessions and one Sunday that mattered,
+    while coverage in that corner of the building quietly got worse and nobody could say why.</p>
+    <p>When I finally closed it out, the fix took about ninety seconds and nothing in parts.
+    The hardware was fine. The cable was fine. The run in the wall was fine. What failed was
+    a line of paperwork that never got written, and that failure is worth more to you than
+    any product recommendation I could publish.</p>
+
+    <h2>Everything that was not broken</h2>
+    <p>When an access point goes dark, the suspect list writes itself: the access point
+    died, the switch port died, the PoE budget ran out, or the cable run is damaged. All
+    reasonable theories. All wrong here, and each one costs real money if you act on it
+    before you diagnose. A replacement access point is a few hundred dollars. A re-pulled
+    cable run is several hundred more. An eleven-day mystery invites both purchases at
+    once.</p>
+    <p class="note"><strong>The five-minute cable verdict.</strong> Unplug the suspect run
+    from its device and plug it into a laptop. Read the negotiated link speed. Gigabit means
+    the run is good, because gigabit requires all four pairs to be healthy. A 100 Mbps sync
+    means damaged pairs, because 100 Mbps only needs two, which is exactly why a wounded run
+    still appears to work. No link at all means a dead run, or nothing behind the wall
+    plate. This one test separates a termination problem from a hardware problem before you
+    spend a dollar.</p>
+
+    <h2>What the records said, and why they were wrong</h2>
+    <p>The site documentation I inherited said this access point lived on a specific switch
+    port. The switch's live table said that port belonged to an entirely different room.
+    Both could not be true, and the live table wins every time, because the live table
+    reports what is physically negotiating a link right now and the binder reports what
+    somebody believed months ago.</p>
+    <p>This was not the first time inherited records were wrong at this site. Across the
+    engagement, prior documentation had one access point misnamed, two that did not appear
+    in any record at all, and one declared dead that was alive the whole time. The lesson
+    became a standing rule: the MAC address printed on the physical hardware is ground
+    truth. Names, spreadsheets and port maps are claims. The label is evidence.</p>
+
+    <h2>What the logs actually said</h2>
+    <p>The controller kept a precise record of the moment the access point disconnected.
+    That timestamp landed squarely inside a documented work session eleven days earlier, a
+    morning of heavy physical work in the same rack. Two days after that, a planned rack
+    consolidation moved and re-dressed most of the cabling in the area, and the loose end
+    got buried behind clean cable management.</p>
+    <p>Reconstruct it and the story is mundane. A cable was unplugged during legitimate
+    work, for a legitimate reason, by someone doing their job. It never got plugged back
+    in, and the unplug never got written down. Every day after that, the outage looked more
+    like a hardware failure and less like what it was.</p>
+
+    <h2>The ninety-second fix</h2>
+    <p>Once the timeline pointed at the rack instead of the hardware, the fix was walking to
+    the switch with the run in one hand and landing it on a port. Gigabit sync. Both radios
+    up. And for the first time in the engagement's recorded history, every device on that
+    network showed online at once. Nothing was purchased. Nothing was replaced. Nothing had
+    ever been broken.</p>
+
+    <h2>What actually failed</h2>
+    <p>Years running submarine networks taught me tag-out discipline: nothing gets
+    unplugged, de-energized or shut without a tag on the equipment and a line in the log,
+    because an unexplained state change is not an inconvenience there. It is an
+    investigation.</p>
+    <p>Most civilian networks skip that paperwork because the cost is invisible at the
+    moment you skip it. Unplugging a cable without writing it down costs nothing today. The
+    bill shows up later, as an eleven-day outage nobody can explain, a replacement access
+    point nobody needed, or a re-pulled cable run that was never damaged. The failure mode
+    is not technical. It is a state change without a record, and no amount of hardware
+    spend prevents it.</p>
+
+    <h2>The four rules adopted that afternoon</h2>
+    <ul class="ticks">
+      <li><strong>If it gets unplugged and not re-plugged, it gets flagged.</strong> A tag on
+        the cable or a line in the day's notes before anyone goes home. No exceptions for
+        "I'll remember."</li>
+      <li><strong>Trust the MAC label, never the inherited name.</strong> Physical
+        verification beats every database, spreadsheet and well-meaning predecessor.</li>
+      <li><strong>The port map is a living document.</strong> It gets updated at the moment of
+        the change, not at the end of the project. A port map updated later is a port map
+        that is wrong now.</li>
+      <li><strong>Diagnose by link speed before replacing anything.</strong> The laptop test
+        above is free and takes five minutes. Start there, every time.</li>
+    </ul>
+
+    <h2>Why this matters if you run a small organization</h2>
+    <p>An organization with an IT department can absorb an eleven-day mystery. A
+    twenty-person company, a nonprofit, or a church running a Sunday livestream cannot. You
+    do not have the slack, and you should not need it, because the countermeasure costs
+    almost nothing. Documentation is the cheapest component in the building. It is also the
+    only component that turns the next mystery into a ninety-second fix.</p>
+    <p>That is the actual product of a disciplined practice. Not the router brand, not the
+    Wi-Fi generation. The binder: an accurate port map, an asset register verified against
+    physical labels, and a change log that records what changed and when. Every engagement
+    I run leaves the client holding that binder, because the day I am unreachable, the
+    binder is the engineer.</p>
+
+    <p class="note" style="margin-top:34px">If your network has a mystery like this one, or nobody can say with confidence what is plugged into what, that is a solvable problem, and solving it is not expensive.</p>
+    <p style="margin-top:22px"><a class="btn" href="/contact/">Request an assessment</a></p>
+  </div>
+</section>
+</article>
+
+<section class="tintbg tight">
+  <div class="wrap">
+    <p class="kicker">Related</p>
+    <div class="cards three">
+      <div class="card"><span class="num">MEASURED</span>
+        <h3><a href="/field-notes/sunday-at-78-percent/">Sunday at 78 percent &rarr;</a></h3>
+        <p>Same campus, later in the engagement. Nine timed reads of the upload line across two services.</p></div>
+      <div class="card"><span class="num">MEASURED</span>
+        <h3><a href="/work/">Engagement notes and measurements &rarr;</a></h3>
+        <p>The wireless survey, the 257 competing networks, and the seven networks that shared one flat subnet.</p></div>
+      <div class="card"><span class="num">ASSESS</span>
+        <h3><a href="/services/">What an assessment covers &rarr;</a></h3>
+        <p>Assess, Design, Deploy, Manage: what each phase includes and what it hands over.</p></div>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <div class="brand"><img src="/assets/brand/bns-logo-reversed.svg" alt="ButeraNet Solutions" width="196" height="101" loading="lazy" decoding="async"></div>
+        <p style="margin:13px 0 0;max-width:34ch">Networks, servers, security and automation for Hawaii
+        facilities that were never built as office buildings.</p>
+        <p class="mono" style="margin-top:15px;font-size:.84rem">Honolulu, Hawaii<br>
+        <a href="tel:+18082131629">(808) 213-1629</a></p>
+      </div>
+      <div><h3>Practice</h3>
+        <a href="/services/">Services</a><a href="/work/">Work</a>
+        <a href="/field-notes/">Field Notes</a></div>
+      <div><h3>Sectors</h3>
+        <a href="/industries/houses-of-worship/">Houses of worship</a>
+        <a href="/industries/">All sectors</a></div>
+      <div><h3>Company</h3>
+        <a href="/about/">About</a><a href="/contact/">Contact</a>
+        <a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div>
+    </div>
+    <div class="legal">
+      <p>ButeraNet Solutions LLC, Honolulu, Hawaii. Network design, configuration,
+      documentation and support. ButeraNet Solutions LLC is not a licensed Hawaii
+      contractor; physical cabling, conduit and mounting are performed by appropriately
+      licensed contractors engaged directly by the client.</p>
+      <p style="margin:0">Client names withheld pending written consent. Measurements
+      shown are from real engagements and are reported without identifying the site.</p>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){
+  var b=document.querySelector('.menu-btn'), n=document.getElementById('nav');
+  if(!b||!n) return;
+  b.addEventListener('click',function(){
+    var open=n.classList.toggle('open');
+    b.setAttribute('aria-expanded', open?'true':'false');
+    b.textContent = open?'Close':'Menu';
+  });
+})();
+</script>
+</body>
+</html>

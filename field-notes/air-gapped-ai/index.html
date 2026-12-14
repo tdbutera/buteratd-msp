@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Air-gapped AI, and who actually needs it | Field Notes | ButeraNet</title>
+<meta name="description" content="Running AI models on hardware you control, isolated from the public internet: what sending data to a cloud model means, who needs on-premises AI, and the honest tradeoffs.">
+<link rel="canonical" href="https://net.buteranet.com/field-notes/air-gapped-ai/">
+<meta property="og:title" content="Air-gapped AI, and who actually needs it">
+<meta property="og:description" content="Running AI models on hardware you control, isolated from the public internet: what sending data to a cloud model means, who needs on-premises AI, and the honest tradeoffs.">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-06-15">
+<meta property="og:url" content="https://net.buteranet.com/field-notes/air-gapped-ai/">
+<meta property="og:image" content="https://net.buteranet.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://net.buteranet.com/og-image.png">
+<meta name="theme-color" content="#001B31">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/bn.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Air-gapped AI, and who actually needs it",
+  "description": "Running AI models on hardware you control, isolated from the public internet: what sending data to a cloud model means, who needs on-premises AI, and the honest tradeoffs.",
+  "datePublished": "2026-06-15",
+  "dateModified": "2026-12-14",
+  "mainEntityOfPage": "https://net.buteranet.com/field-notes/air-gapped-ai/",
+  "image": "https://net.buteranet.com/og-image.png",
+  "author": {
+    "@type": "Person",
+    "name": "Travis D. Butera",
+    "url": "https://net.buteranet.com/about/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "ButeraNet Solutions",
+    "url": "https://net.buteranet.com/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://net.buteranet.com/assets/brand/bns-logo-primary.svg"
+    }
+  }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label="ButeraNet Solutions, home"><img src="/assets/brand/bns-logo-primary.svg" alt="ButeraNet Solutions" width="156" height="80"></a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="main" id="nav"><a href="/services/">Services</a><a href="/industries/">Industries</a><a href="/work/">Work</a><a href="/field-notes/" aria-current="page">Field Notes</a><a href="/about/">About</a><a class="btn" href="/contact/">Request an assessment</a></nav>
+  </div>
+</header>
+<main id="main">
+
+<article>
+<section class="tight" style="padding-top:clamp(36px,5vw,64px)">
+  <div class="wrap post">
+    <p class="crumb"><a href="/field-notes/">Field notes</a> &rsaquo; Build</p>
+    <p class="kicker">Field note</p>
+    <h1>Air-gapped AI, and who actually needs it</h1>
+    <p class="lede">Why your most sensitive data should never touch a cloud model, who genuinely needs AI on hardware they control, and what it costs to get there.</p>
+    <p class="meta"><span>Travis D. Butera</span><span>2026-06-15</span><span>11 minute read</span></p>
+  </div>
+</section>
+
+<hr class="rule">
+
+<section class="tight">
+  <div class="wrap post-body" style="max-width:760px">
+    <p>Every time someone pastes a contract, a counseling note, a patient summary or a board
+    memo into a public chatbot to "clean it up," they are making a data-disclosure decision.
+    Most of them do not know they are making it. The convenience is immediate and the cost
+    is invisible, which is exactly the combination that produces bad security outcomes.</p>
+    <p>Most of my career has been spent in high-assurance government networks, where the
+    first question about any system was never "what can it do?" It was "where does the data
+    go, and who else can reach it?" That question does not stop being relevant because the
+    system is now an artificial intelligence (AI) model instead of a file server. If
+    anything, it matters more, because large language models are designed to ingest whatever
+    you give them.</p>
+    <p>This note is about one architectural choice: running AI models on hardware you
+    physically control, isolated from the public internet, instead of sending your data to a
+    provider's cloud. It covers what "sending it to the cloud" actually means, what
+    high-assurance network discipline teaches about the alternative, who genuinely needs
+    on-premises AI, and, because there is no free lunch here, the honest tradeoffs.</p>
+
+    <h2>What "sending it to the cloud" actually means</h2>
+    <p>When you use a hosted AI service, your prompt and any documents you attach leave your
+    device, cross the public internet, and are processed on infrastructure owned and
+    operated by a third party. That is not a criticism; it is simply the architecture. The
+    reasonable question is what happens to the data along that path and at rest on the
+    other end.</p>
+    <p>The major providers have improved meaningfully here. Most now offer enterprise and
+    business tiers that contractually exclude your inputs from model training and commit to
+    defined retention windows. If you are on one of those tiers and you have read the
+    data-processing addendum, you have done more diligence than most organizations. But
+    three facts remain true regardless of the tier:</p>
+    <ul class="ticks">
+      <li><strong>The data still leaves your boundary.</strong> Your sensitive content
+        resides, however briefly, on systems you do not control and cannot inspect.</li>
+      <li><strong>Contractual protection is not technical protection.</strong> A clause that
+        says your data will not be used for training is a promise enforced by audits and
+        lawyers, not by physics. An air gap is enforced by the absence of a wire.</li>
+      <li><strong>Your data becomes reachable by processes you did not authorize:</strong> the
+        provider's breach surface, a misconfiguration, a subpoena served on the provider, or
+        a future change to terms of service that you accept by continuing to click
+        "send."</li>
+    </ul>
+    <p>For a marketing team drafting blog posts, none of this matters and the cloud is the
+    right answer. For a church processing counseling records, a law firm handling privileged
+    communications, or a contractor touching Controlled Unclassified Information (CUI), the
+    calculation is different, because the cost of being wrong is not embarrassment. It is a
+    breach of a duty they are legally or ethically bound to uphold.</p>
+
+    <h2>The air-gap mindset</h2>
+    <p>In high-assurance network environments, the controlling principle is data domain
+    separation: information of a given sensitivity lives on infrastructure rated for that
+    sensitivity, and it does not cross into a lower or external domain without a deliberate,
+    documented and controlled process. You do not trust that data will stay where it belongs
+    because someone promised. You design the system so that the data cannot leave without a
+    person making an explicit decision.</p>
+    <p>An air gap is the strongest form of that principle: the sensitive system has no
+    network path to the outside world at all. There is no remote attacker, no exfiltration
+    channel, and no third-party retention question, because there is no wire. That is a
+    heavy control, reserved for data that warrants it. The useful insight for everyone else
+    is not "air-gap everything." It is the underlying discipline: decide deliberately where
+    your most sensitive data is allowed to live, and build the system so it stays there.</p>
+    <p>Applied to AI, that discipline produces a clear architecture. Run the model on a
+    machine in your building. Load it with your organization's own documents. Let your staff
+    query it. And give that machine no path to the public internet for the data itself. The
+    model still answers questions, summarizes and drafts. It simply does so without your
+    data ever crossing infrastructure you do not own.</p>
+    <p class="pull">The cloud-versus-local decision is not about whether you trust the
+    provider. It is about whether your data's sensitivity warrants removing trust from the
+    equation entirely.</p>
+
+    <h2>Cloud AI and on-premises AI, side by side</h2>
+    <p>Here is the comparison across the dimensions that matter for a small organization
+    handling sensitive information. Neither column is better in the abstract; the right
+    choice depends on the sensitivity of what you are processing.</p>
+    <div class="tscroll">
+      <table class="spec">
+        <thead><tr><th>Dimension</th><th>Public cloud AI</th><th>Private, on-premises AI</th></tr></thead>
+        <tbody>
+          <tr><td>Where your data lives</td><td>Provider infrastructure, outside your boundary</td><td>Hardware in your building, inside your boundary</td></tr>
+          <tr><td>Protection model</td><td>Contractual (terms, audits, addenda)</td><td>Physical and architectural (no external path)</td></tr>
+          <tr><td>Training-data exposure</td><td>Excluded only on enterprise tiers you must verify</td><td>Structurally impossible, the data never leaves</td></tr>
+          <tr><td>External breach surface</td><td>The provider's breach surface plus your account</td><td>Your premises only</td></tr>
+          <tr><td>Compliance boundary</td><td>Expands to include the provider and its subprocessors</td><td>Stays inside your own walls: smaller and defensible</td></tr>
+          <tr><td>Model quality ceiling</td><td>Highest: frontier models, always current</td><td>Strong and improving, but below the frontier</td></tr>
+          <tr><td>Cost model</td><td>Per use or per seat, scales with usage</td><td>Up-front hardware, flat ongoing cost, usage is free</td></tr>
+          <tr><td>Internet outage</td><td>Service unavailable</td><td>Keeps working, it never needed the internet</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Who actually needs this</h2>
+    <p>On-premises AI is not for everyone, and pretending otherwise is how the security
+    industry loses credibility. It is the right answer for organizations whose routine work
+    involves information they have a legal, ethical or fiduciary duty to protect, and who
+    would struggle to defend a cloud-disclosure decision if they ever had to.</p>
+    <h3>Churches and ministries</h3>
+    <p>This is the sector I work in most directly. Churches hold an unusual concentration of
+    sensitive information: counseling and pastoral-care notes, benevolence and
+    financial-assistance records, youth program data, and membership rolls. A pastor who
+    pastes a counseling summary into a public chatbot to draft a follow-up has just moved
+    confidential material onto a third party's servers. A model running on hardware the
+    ministry owns lets it use AI for sermon preparation, document search and administration
+    without putting member confidences at risk.</p>
+    <h3>Professional firms with a duty of confidentiality</h3>
+    <p>Law firms have privilege. Accounting and financial-advisory firms have
+    client-confidentiality obligations and regulatory exposure. Medical and counseling
+    practices have the Health Insurance Portability and Accountability Act (HIPAA). For these
+    organizations, the cloud-disclosure decision is not theirs to make casually. It is a duty
+    they owe to someone else, and an on-premises boundary is the cleanest way to honor it
+    while still adopting AI.</p>
+    <h3>Defense contractors and CUI handlers</h3>
+    <p>The <a href="/field-notes/cmmc-2-small-contractors/">CMMC field note</a> explains why
+    keeping CUI processing on-premises simplifies a small contractor's compliance boundary.
+    The same logic applies to AI: if your AI tooling touches CUI, an on-premises model keeps
+    that processing inside your assessed boundary instead of expanding your System Security
+    Plan to cover a cloud provider and its subprocessors.</p>
+
+    <h2>The honest tradeoffs</h2>
+    <p>A security argument that lists only the upside should not be trusted, so here are the
+    real costs of going on-premises.</p>
+    <ul class="ticks">
+      <li><strong>Model ceiling.</strong> A model on a single on-premises machine will not
+        match the largest frontier cloud models on the hardest reasoning tasks. For document
+        search, summarization, drafting and question-answering over your own content, which
+        is the work most organizations need, a well-chosen local model is more than capable.
+        For frontier-level reasoning, it is not.</li>
+      <li><strong>Up-front cost.</strong> You are buying hardware instead of renting compute.
+        The tradeoff is that ongoing usage is effectively free, with no per-query or per-seat
+        metering, so heavy users reach break-even and keep going.</li>
+      <li><strong>Maintenance.</strong> A machine in your building is a machine someone has to
+        patch, back up and occasionally update. A support plan or a documented update process
+        handles it, but it is real work that the cloud hides from you.</li>
+    </ul>
+    <p>None of these is a reason to send privileged or confidential data to a cloud model.
+    They are reasons to make the decision deliberately and match the architecture to the
+    sensitivity of the data. Use the cloud for the marketing copy. Keep the counseling notes,
+    the privileged files and the CUI on a machine you control.</p>
+
+    <h2>What I run</h2>
+    <p>This is not a theoretical position. I run an AI orchestrator on my own
+    infrastructure, checked against the same Risk Management Framework (RMF) controls I have
+    applied professionally. It runs on hardware I control, loaded with my own documents, with
+    no path for that data to leave the building. The same pattern scales down to a small
+    organization: one machine, the organization's own documents, and a boundary that is a
+    physical fact rather than a contract clause.</p>
+    <p>The architecture is not novel, and that is the point. It is an old principle pointed
+    at a new class of tool. Decide where your data is allowed to live. Build the system so it
+    stays there. Then use AI like everyone else, without handing your most sensitive
+    information to someone you will never meet.</p>
+
+    <p class="note" style="margin-top:34px">If your organization handles information it is responsible for protecting and you are trying to work out where AI fits without creating a disclosure problem, I am glad to talk it through. A straight answer, not a pitch.</p>
+    <p style="margin-top:22px"><a class="btn" href="/contact/">Request an assessment</a></p>
+  </div>
+</section>
+</article>
+
+<section class="tintbg tight">
+  <div class="wrap">
+    <p class="kicker">Related</p>
+    <div class="cards three">
+      <div class="card"><span class="num">COMPLY</span>
+        <h3><a href="/field-notes/cmmc-2-small-contractors/">CMMC 2.0 from the field &rarr;</a></h3>
+        <p>What a small contractor has to do in practice. The burden is documentation far more than technology.</p></div>
+      <div class="card"><span class="num">SECTOR</span>
+        <h3><a href="/industries/houses-of-worship/">Houses of worship &rarr;</a></h3>
+        <p>Five radio environments under one roof, a livestream, and a deadline every Sunday.</p></div>
+      <div class="card"><span class="num">ASSESS</span>
+        <h3><a href="/services/">What an assessment covers &rarr;</a></h3>
+        <p>Assess, Design, Deploy, Manage: what each phase includes and what it hands over.</p></div>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <div class="brand"><img src="/assets/brand/bns-logo-reversed.svg" alt="ButeraNet Solutions" width="196" height="101" loading="lazy" decoding="async"></div>
+        <p style="margin:13px 0 0;max-width:34ch">Networks, servers, security and automation for Hawaii
+        facilities that were never built as office buildings.</p>
+        <p class="mono" style="margin-top:15px;font-size:.84rem">Honolulu, Hawaii<br>
+        <a href="tel:+18082131629">(808) 213-1629</a></p>
+      </div>
+      <div><h3>Practice</h3>
+        <a href="/services/">Services</a><a href="/work/">Work</a>
+        <a href="/field-notes/">Field Notes</a></div>
+      <div><h3>Sectors</h3>
+        <a href="/industries/houses-of-worship/">Houses of worship</a>
+        <a href="/industries/">All sectors</a></div>
+      <div><h3>Company</h3>
+        <a href="/about/">About</a><a href="/contact/">Contact</a>
+        <a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div>
+    </div>
+    <div class="legal">
+      <p>ButeraNet Solutions LLC, Honolulu, Hawaii. Network design, configuration,
+      documentation and support. ButeraNet Solutions LLC is not a licensed Hawaii
+      contractor; physical cabling, conduit and mounting are performed by appropriately
+      licensed contractors engaged directly by the client.</p>
+      <p style="margin:0">Client names withheld pending written consent. Measurements
+      shown are from real engagements and are reported without identifying the site.</p>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){
+  var b=document.querySelector('.menu-btn'), n=document.getElementById('nav');
+  if(!b||!n) return;
+  b.addEventListener('click',function(){
+    var open=n.classList.toggle('open');
+    b.setAttribute('aria-expanded', open?'true':'false');
+    b.textContent = open?'Close':'Menu';
+  });
+})();
+</script>
+</body>
+</html>
