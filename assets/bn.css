@@ -249,5 +249,20 @@ footer.site a{color:var(--on-dark);display:block;padding:4px 0}
   figure.diagram.on-dark::before{color:var(--on-dark-3)}}
 @media print{header.site,nav.main,.menu-btn{display:none}}
 
+/* ---------- contact request form ---------- */
+.js-only{display:none}.js .js-only{display:block}.js .nojs{display:none}
+.request label{display:block;font-weight:600;font-size:.93rem;color:var(--navy);margin:18px 0 6px}
+.request label span{font-weight:400;color:var(--slate)}
+.request input,.request textarea{width:100%;font:400 1rem/1.5 var(--sans);color:var(--ink);
+  background:#fff;border:1px solid var(--slate);border-radius:7px;padding:11px 13px}
+.request textarea{resize:vertical}
+.request [aria-invalid=true]{border:2px solid var(--red);padding:10px 12px}
+.request .pair{margin-top:24px}
+.request button{font-family:var(--sans);cursor:pointer}
+.request .hint{font-size:.85rem;color:var(--slate);margin:6px 0 0}
+.request .field-error{font-size:.9rem;color:var(--red);font-weight:600;margin:6px 0 0}
+.request-status{font-size:.93rem;color:var(--ink);margin:14px 0 0}
+.request-status:empty{display:none}
+
 /* ---------- pre-merge placeholder: must be gone before deploy (grep "\[CONFIRM") ---------- */
 .confirm{background:#FFF3C4;outline:2px dashed #B45309;padding:0 4px;color:#7A2E00;font-weight:600}

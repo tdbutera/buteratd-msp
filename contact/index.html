@@ -17,6 +17,7 @@
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>document.documentElement.className="js"</script>
 <link rel="stylesheet" href="/assets/bn.css">
 </head>
 <body>
@@ -39,7 +40,7 @@
       about the symptom is enough to start. I will tell you whether it sounds like a
       design problem, a capacity problem or a documentation problem before anyone walks
       a building.</p>
-      <div class="pair">
+      <div class="pair nojs">
         <a class="btn" href="mailto:travis@buteranet.com?subject=Assessment%20request&body=Facility%20type%3A%0D%0AApproximate%20square%20footage%3A%0D%0ANumber%20of%20buildings%20or%20campuses%3A%0D%0AWhat%20is%20failing%20right%20now%3A%0D%0ACurrent%20equipment%20if%20known%3A%0D%0AWho%20supports%20it%20today%3A%0D%0A">Email an assessment request</a>
       </div>
       <p class="mono" style="margin-top:22px;font-size:.95rem">
@@ -50,7 +51,38 @@
       <p style="font-size:.93rem;color:var(--slate)">Replies come from me, not a ticket
       system.</p>
     </div>
-    <div class="card">
+    <div class="card js-only">
+      <h2 class="h3">Write the request here</h2>
+      <p style="color:var(--slate);font-size:.93rem">Only the first question is needed.
+      Guesses are fine: half of an assessment is finding out that the inventory everyone
+      believed was wrong.</p>
+      <form id="request" class="request" action="mailto:travis@buteranet.com?subject=Assessment%20request" method="post" enctype="text/plain" novalidate>
+        <label for="failing">What is failing right now? <span>(needed)</span></label>
+        <textarea id="failing" name="failing" rows="3" required aria-describedby="failing-error"></textarea>
+        <p id="failing-error" class="field-error" hidden>Add a sentence about what is failing. The rest is optional.</p>
+        <label for="who">Your name and organization</label>
+        <input id="who" name="who" type="text" autocomplete="name">
+        <label for="building">Building type and rough size</label>
+        <input id="building" name="building" type="text" aria-describedby="building-hint">
+        <p id="building-hint" class="hint">For example: a church, two buildings, about 20,000 square feet</p>
+        <label for="equipment">Equipment, servers, accounts or backups involved</label>
+        <input id="equipment" name="equipment" type="text">
+        <label for="support">Who supports it today, even if the answer is nobody</label>
+        <input id="support" name="support" type="text">
+        <div class="pair">
+          <button class="btn" type="submit">Open it in my email</button>
+          <button class="btn ghost" type="button" id="request-copy">Copy the request</button>
+        </div>
+        <p id="request-status" class="request-status" role="status"></p>
+        <div id="request-preview" hidden>
+          <label for="request-text">Your request</label>
+          <textarea id="request-text" rows="8" readonly></textarea>
+        </div>
+        <p class="hint">This page sends nothing and keeps nothing. The request goes from
+        your own email, so you can attach a photo and you keep a copy.</p>
+      </form>
+    </div>
+    <div class="card nojs">
       <h2 class="h3">What to include</h2>
       <ul class="ticks" style="margin-top:16px">
         <li>Facility type and roughly how many square feet</li>
@@ -119,5 +151,6 @@
   </div>
 </footer>
 <script src="/assets/site.js" defer></script>
+<script src="/assets/request.js" defer></script>
 </body>
 </html>
