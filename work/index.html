@@ -83,7 +83,7 @@
           <div class="row"><div><b>Segmentation</b>Seven networks on one flat subnet</div><div><b>Segmentation</b>Model written, cutover staged as a relocation event</div></div>
         </div>
         <div style="height:18px"></div>
-        <div class="tscroll">
+        <div class="tscroll" role="region" tabindex="0" aria-label="Site measurements">
           <table class="spec">
             <thead><tr><th>Measured</th><th>Value</th></tr></thead>
             <tbody>
@@ -182,16 +182,6 @@
     </div>
   </div>
 </footer>
-<script>
-(function(){
-  var b=document.querySelector('.menu-btn'), n=document.getElementById('nav');
-  if(!b||!n) return;
-  b.addEventListener('click',function(){
-    var open=n.classList.toggle('open');
-    b.setAttribute('aria-expanded', open?'true':'false');
-    b.textContent = open?'Close':'Menu';
-  });
-})();
-</script>
+<script src="/assets/site.js" defer></script>
 </body>
 </html>

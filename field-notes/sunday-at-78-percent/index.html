@@ -87,7 +87,7 @@
       ceiling. The dotted line is the empty building baseline from the Friday before.
       Every point is the five minute maximum from the gateway graph.</figcaption>
     </figure>
-    <div class="tscroll">
+    <div class="tscroll" role="region" tabindex="0" aria-label="Upload readings">
       <table class="spec">
         <thead><tr><th>Condition</th><th>Peak upload</th><th>Of the 45 Mbps ceiling</th></tr></thead>
         <tbody>
@@ -226,16 +226,6 @@
     </div>
   </div>
 </footer>
-<script>
-(function(){
-  var b=document.querySelector('.menu-btn'), n=document.getElementById('nav');
-  if(!b||!n) return;
-  b.addEventListener('click',function(){
-    var open=n.classList.toggle('open');
-    b.setAttribute('aria-expanded', open?'true':'false');
-    b.textContent = open?'Close':'Menu';
-  });
-})();
-</script>
+<script src="/assets/site.js" defer></script>
 </body>
 </html>

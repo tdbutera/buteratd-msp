@@ -95,7 +95,7 @@
     <p>The CMMC 2.0 framework has three levels. Most of the complexity in the compliance
     conversation comes from treating all three as if they apply to everyone, which they do
     not.</p>
-    <div class="tscroll">
+    <div class="tscroll" role="region" tabindex="0" aria-label="CMMC levels">
       <table class="spec">
         <thead><tr><th>Level</th><th>Who it applies to</th><th>Controls required</th><th>Assessment type</th></tr></thead>
         <tbody>
@@ -303,16 +303,6 @@
     </div>
   </div>
 </footer>
-<script>
-(function(){
-  var b=document.querySelector('.menu-btn'), n=document.getElementById('nav');
-  if(!b||!n) return;
-  b.addEventListener('click',function(){
-    var open=n.classList.toggle('open');
-    b.setAttribute('aria-expanded', open?'true':'false');
-    b.textContent = open?'Close':'Menu';
-  });
-})();
-</script>
+<script src="/assets/site.js" defer></script>
 </body>
 </html>
