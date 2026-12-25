@@ -18,12 +18,16 @@ Type is Montserrat 300 / 400 / 600, self-hosted in `assets/fonts/` under the SIL
 |---|---|
 | `index.html`, `services/`, `industries/`, `work/`, `field-notes/` (four notes), `about/`, `contact/`, `privacy/`, `terms/` | The live pages |
 | `assets/bn.css` | The one stylesheet |
+| `assets/site.js` | The small-screen menu, on every page |
+| `assets/request.js` | Contact page only: writes the assessment request as an email in the visitor's own email app. Sends and stores nothing |
 | `assets/brand/`, `assets/fonts/` | Logo set and typefaces |
 | `404.html` | Not-found page |
 | `CNAME` | GitHub Pages custom-domain binding |
 | `robots.txt`, `sitemap.xml` | Crawl directives and sitemap |
 
 ## Before merging
+
+Run `python _tools/check_site.py` (no install needed). It fails on broken links and anchors, em-dashes, `[CONFIRM` slots, "engineer" as a self-description, round-the-clock claims, bad canonicals, pages missing from the sitemap and structured data that does not parse.
 
 No `[CONFIRM` placeholder may remain: `git grep -n "\[CONFIRM"` must return nothing. The `.confirm` style exists only to make them impossible to miss in review.
 

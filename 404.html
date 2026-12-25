@@ -28,22 +28,12 @@
 cover everything on it.</p>
 <ul class="ticks" style="margin-top:20px">
 <li><a href="/">Home</a></li><li><a href="/services/">Services</a></li>
-<li><a href="/industries/">Sectors</a></li><li><a href="/work/">Work</a></li>
+<li><a href="/industries/">Industries</a></li><li><a href="/work/">Work</a></li>
 <li><a href="/field-notes/">Field notes</a></li><li><a href="/about/">About</a></li>
 <li><a href="/contact/">Contact</a></li></ul>
 <p style="margin-top:24px"><a class="btn" href="/contact/">Request an assessment</a></p>
 </div></section>
 </main>
-<script>
-(function(){
-  var b=document.querySelector('.menu-btn'), n=document.getElementById('nav');
-  if(!b||!n) return;
-  b.addEventListener('click',function(){
-    var open=n.classList.toggle('open');
-    b.setAttribute('aria-expanded', open?'true':'false');
-    b.textContent = open?'Close':'Menu';
-  });
-})();
-</script>
+<script src="/assets/site.js" defer></script>
 </body>
 </html>
