@@ -260,6 +260,7 @@ footer.site a{color:var(--on-dark);display:block;padding:4px 0}
 .request .pair{margin-top:24px}
 .request button{font-family:var(--sans);cursor:pointer}
 .request .hint{font-size:.85rem;color:var(--slate);margin:6px 0 0}
+.request .hint:last-child{margin-top:16px}
 .request .field-error{font-size:.9rem;color:var(--red);font-weight:600;margin:6px 0 0}
 .request-status{font-size:.93rem;color:var(--ink);margin:14px 0 0}
 .request-status:empty{display:none}
