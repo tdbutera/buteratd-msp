@@ -42,7 +42,7 @@
 
 <section class="tight">
   <div class="wrap">
-    <div class="tscroll">
+    <div class="tscroll" role="region" tabindex="0" aria-label="What each phase includes">
       <table class="spec">
         <thead><tr><th>Phase</th><th>You receive</th><th>Typical duration</th></tr></thead>
         <tbody>
@@ -92,7 +92,8 @@
       <div class="card" id="security"><span class="num">SECURITY</span>
         <h3>Cybersecurity &amp; Resilience</h3>
         <p>Backups with tested restores, endpoint protection and patching, multifactor
-        sign-in and separate admin accounts, and documentation an auditor can follow.</p>
+        sign-in and separate admin accounts: the controls cyber insurance questionnaires
+        ask about, with documentation an auditor can follow.</p>
         <p><strong>You hold:</strong> the restore-test record, a credential register in a
         vault you control, and the evidence file.</p></div>
       <div class="card" id="automation"><span class="num">AUTOMATION</span>
@@ -182,9 +183,9 @@
       <div><h3>Practice</h3>
         <a href="/services/">Services</a><a href="/work/">Work</a>
         <a href="/field-notes/">Field Notes</a></div>
-      <div><h3>Sectors</h3>
+      <div><h3>Industries</h3>
         <a href="/industries/houses-of-worship/">Houses of worship</a>
-        <a href="/industries/">All sectors</a></div>
+        <a href="/industries/">All industries</a></div>
       <div><h3>Company</h3>
         <a href="/about/">About</a><a href="/contact/">Contact</a>
         <a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div>
@@ -194,21 +195,14 @@
       documentation and support. ButeraNet Solutions LLC is not a licensed Hawaii
       contractor; physical cabling, conduit and mounting are performed by appropriately
       licensed contractors engaged directly by the client.</p>
+      <p>UniFi is a registered trademark of Ubiquiti Inc. in the United States and other
+      countries. ButeraNet Solutions LLC is an independent company, and this site is not
+      sponsored or endorsed by Ubiquiti Inc.</p>
       <p style="margin:0">Client names withheld pending written consent. Measurements
       shown are from real engagements and are reported without identifying the site.</p>
     </div>
   </div>
 </footer>
-<script>
-(function(){
-  var b=document.querySelector('.menu-btn'), n=document.getElementById('nav');
-  if(!b||!n) return;
-  b.addEventListener('click',function(){
-    var open=n.classList.toggle('open');
-    b.setAttribute('aria-expanded', open?'true':'false');
-    b.textContent = open?'Close':'Menu';
-  });
-})();
-</script>
+<script src="/assets/site.js" defer></script>
 </body>
 </html>
