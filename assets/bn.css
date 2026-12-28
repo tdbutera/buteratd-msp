@@ -235,10 +235,12 @@ footer.site a{color:var(--on-dark);display:block;padding:4px 0}
 .pull{font-size:clamp(1.15rem,2vw,1.42rem);font-weight:300;color:var(--navy);
   border-left:3px solid var(--gold);padding:6px 0 6px 22px;margin:30px 0;line-height:1.45;
   text-wrap:balance}
-.feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);
+.feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(24px,4vw,56px);
   align-items:center;border:1px solid var(--line);border-radius:14px;padding:clamp(22px,3vw,40px);
   background:#fff;border-top:4px solid var(--gold)}
 @media(max-width:860px){.feature{grid-template-columns:1fr}}
+/* a diagram in half a row is too small to read below this width, so it gets the full row */
+@media(max-width:1200px){.split:has(>figure.diagram:not(.fits)),.split:has(>div>figure.diagram:not(.fits)),.feature:has(>figure.diagram){grid-template-columns:minmax(0,1fr)}}
 .feature figure.diagram{border:1px solid var(--line)}
 @media(max-width:640px){figure.chart{overflow-x:auto;-webkit-overflow-scrolling:touch}
   figure.chart svg{min-width:640px}figure.chart figcaption{position:sticky;left:0}
@@ -250,7 +252,7 @@ footer.site a{color:var(--on-dark);display:block;padding:4px 0}
   figure.diagram.on-dark::before{color:var(--on-dark-3)}
   /* drawn to be read at phone width, so it needs no swipe */
   figure.diagram.fits{overflow:hidden}figure.diagram.fits svg{min-width:0}figure.diagram.fits::before{content:none}}
-@media print{header.site,nav.main,.menu-btn{display:none}}
+@media print{header.site,nav.main,.menu-btn{display:none}figure.diagram{break-inside:avoid}}
 
 /* ---------- contact request form ---------- */
 .js-only{display:none}.js .js-only{display:block}.js .nojs{display:none}
