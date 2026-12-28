@@ -49,7 +49,7 @@ for path in files(".html"):
 RULES = [
     (chr(0x2014) + "|&mdash;|&#8212;|&#x2014;", "em-dash"),  # LANGCHK-OK
     (r"\[CONFIRM", "unfilled [CONFIRM] slot"),
-    (r"(?i)\bone[- ]engineer\b|\binfrastructure engineering\b", "'engineer' as a self-description (use consultant)"),
+    (r"(?i)\b(one|another|next)[- ]engineer\b|\binfrastructure engineering\b", "'engineer' as a self-description (use consultant)"),
     (r"24/7", "24/7 claim"),
 ]
 for path in files(".html", ".css", ".js", ".md", ".xml", ".txt"):

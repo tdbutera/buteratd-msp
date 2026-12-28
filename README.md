@@ -38,7 +38,9 @@ Serve the folder from its root so absolute asset paths resolve, for example `pyt
 ## Deploy
 
 ```bash
-git add -A
-git commit -m "describe the change"
-git push origin main
+git switch -c my-change
+git commit -am "describe the change"
+git push -u origin my-change
 ```
+
+Open a pull request and review it. Merging it to `main` publishes the site within a minute or two. To undo, revert the merge.
