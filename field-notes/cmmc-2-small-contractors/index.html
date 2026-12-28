@@ -82,7 +82,7 @@
     <p>The Cybersecurity Maturity Model Certification (CMMC) 2.0 compliance industry has
     created a market for fear. Small defense contractors are being sold six-figure
     compliance engagements for requirements that, in many cases, a disciplined three-person
-    internal effort could address in 90 days. CMMC 2.0 is not simple. But its complexity is
+    internal effort could make real headway on in 90 days. CMMC 2.0 is not simple. But its complexity is
     consistently misrepresented in ways that benefit consultants more than contractors.</p>
     <p>My perspective comes from years of implementing the framework CMMC 2.0 is built on:
     the Risk Management Framework (RMF), NIST Special Publication 800-53, and NIST Special
@@ -192,10 +192,10 @@
     <h3>Days 31 to 60: build the foundation documents</h3>
     <ul class="ticks">
       <li>Draft your System Security Plan using NIST&#39;s free CUI SSP template, then check each requirement against the SP 800-171A assessment procedures.</li>
-      <li>Score each of the 110 requirements: Implemented, Partially Implemented, Not Implemented, or Not Applicable.</li>
-      <li>Start the POA&amp;M for every requirement not marked Implemented, with owners and realistic dates.</li>
+      <li>Score each of the 110 requirements as Met, Not Met or Not Applicable. A partly finished requirement counts as Not Met; the scoring rule gives partial credit only in narrow cases such as multifactor authentication and encryption (<a href="https://www.law.cornell.edu/cfr/text/32/170.24">32 CFR 170.24</a>).</li>
+      <li>Start the POA&amp;M for every requirement marked Not Met, with owners and realistic dates.</li>
       <li>Document the network diagram and data flow inside the CUI boundary.</li>
-      <li>Calculate your Supplier Performance Risk System (SPRS) score with the DoD scoring method and submit it. That is already required under DFARS 252.204-7019.</li>
+      <li>Calculate your Supplier Performance Risk System (SPRS) score with the DoD scoring method, and post it where your contract&#39;s CMMC or DFARS clauses require it. Contracts from before February 2026 may still cite DFARS 252.204-7019, which newer ones have dropped.</li>
     </ul>
     <h3>Days 61 to 90: close the high-priority gaps</h3>
     <ul class="ticks">
@@ -239,7 +239,12 @@
     self-assessment. Third-party assessment at Level 2 applies to contracts the DoD
     identifies as requiring it, and that requirement must appear in your solicitation or
     contract. If your contract does not specify a C3PAO assessment, self-assessment with an
-    SPRS score submission is the baseline obligation.</p>
+    SPRS score submission is the baseline obligation. A signed contract that already
+    requires a C3PAO keeps that requirement until the contracting officer modifies it.</p>
+    <p>Self-assessment is not the light option. At Level 2 it is repeated every three years,
+    and at every level a senior official has to affirm compliance in SPRS each year
+    (<a href="https://www.law.cornell.edu/cfr/text/32/170.22">32 CFR 170.22</a>). That is a
+    signed statement to the government, so score honestly.</p>
     <p class="pull">The most expensive mistake I see is engaging a C3PAO before an SSP
     exists. You pay for the assessment window, fail on missing documentation, and then pay
     again. Build the SSP first.</p>
