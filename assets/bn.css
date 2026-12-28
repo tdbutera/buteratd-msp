@@ -246,7 +246,9 @@ footer.site a{color:var(--on-dark);display:block;padding:4px 0}
   figure.diagram svg{min-width:660px}figure.diagram figcaption{position:sticky;left:0;max-width:calc(100vw - 2*var(--gut))}
   figure.diagram::before{content:"Swipe to see the full diagram";display:block;font-size:.72rem;letter-spacing:.08em;
     text-transform:uppercase;color:var(--slate);padding:8px 14px 0;position:sticky;left:0}
-  figure.diagram.on-dark::before{color:var(--on-dark-3)}}
+  figure.diagram.on-dark::before{color:var(--on-dark-3)}
+  /* drawn to be read at phone width, so it needs no swipe */
+  figure.diagram.fits{overflow:hidden}figure.diagram.fits svg{min-width:0}figure.diagram.fits::before{content:none}}
 @media print{header.site,nav.main,.menu-btn{display:none}}
 
 /* ---------- contact request form ---------- */
