@@ -4,7 +4,7 @@ Source for the **ButeraNet Solutions** company site, served at <https://net.bute
 
 ## What this is
 
-A static multi-page site. Fourteen live pages share one stylesheet, `assets/bn.css`, and inline their own SVG diagrams. The root-level `.html` files (`about.html`, `faq.html`, `pricing.html`, and so on) are redirect stubs for the retired single-page layout and point at the current pages.
+A static multi-page site. Seventeen live pages share one stylesheet, `assets/bn.css`, and inline their own SVG diagrams. The root-level `.html` files (`faq.html`, `pricing.html`, `case-studies.html`) are redirect stubs for the retired single-page layout and point at the current pages. Never add a root stub with the same name as a folder: GitHub Pages serves `about.html` for `/about`, which hides the real page.
 
 ## Theme (BNS, 2026-09-26)
 
